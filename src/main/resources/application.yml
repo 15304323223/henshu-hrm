@@ -1,0 +1,58 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hengshu-hrm
+  profiles:
+    active: demo
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  mvc:
+    problemdetails:
+      enabled: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+# 注意：Spring Boot 配置前缀必须是 kebab-case（小写+横杠），
+# 写成 hengshuHrm.security 会直接抛 "Configuration property name is not valid"
+hengshu-hrm:
+  security:
+    token-header: Authorization
+    # 生产环境务必通过环境变量 HRM_TOKEN_SECRET 覆盖，长度至少 32 字节
+    token-secret: ${HRM_TOKEN_SECRET:hengshu-hrm-dev-secret-key-change-me-in-production}
+    token-expire-minutes: 720
+    permit-urls:
+      - /auth/login
+      - /actuator/**
+      - /v3/api-docs/**
+      - /swagger-ui/**
+      - /swagger-ui.html
+      - /error
+  demo:
+    admin-username: admin
+    admin-password: admin123

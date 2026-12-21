@@ -1,0 +1,23 @@
+# demo 环境：H2 内存库（MODE=MySQL），启动即可用，无需安装数据库
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:hrm;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      # 必须显式指定 UTF-8：默认按平台编码读取，中文 Windows 上会按 GBK 解析，种子数据直接变乱码
+      encoding: UTF-8
+      schema-locations: classpath:db/h2/schema.sql
+      data-locations: classpath:db/h2/data.sql
+      continue-on-error: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    cn.hengshu.hrm: debug
